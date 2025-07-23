@@ -1,0 +1,166 @@
+/* Styles for dynamically created todo cards */
+.todo-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin: 1rem 0;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-left: 6px solid #4a90e2;
+}
+
+.todo-card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 0.3rem;
+}
+
+.todo-card-description {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.todo-card-duedate {
+    font-size: 0.95rem;
+    color: #888;
+    margin-bottom: 0.3rem;
+}
+
+.todo-card-priority {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.todo-card-priority.high {
+    background: #e74c3c;
+    color: #fff;
+}
+.todo-card-priority.medium {
+    background: #f1c40f;
+    color: #fff;
+}
+.todo-card-priority.low {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.todo-card-notes {
+    font-size: 0.95rem;
+    color: #444;
+    background: #f9f9f9;
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+}
+/* Resize plus image */
+.plus-img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #4a90e2;
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+    font-size: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#name-dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    font-size: 1rem;
+}
+
+button, input[type="submit"] {
+    background: #4a90e2;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background: #357abd;
+}
+
+input[type="text"], input[type="date"], textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin: 0.5rem 0 1rem 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.todo-list {
+    max-width: 600px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 2rem;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.todo-item:last-child {
+    border-bottom: none;
+}
+
+.todo-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.todo-priority {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-left: 1rem;
+}
+
+.priority-high {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.priority-medium {
+    background: #f1c40f;
+    color: #fff;
+}
+
+.priority-low {
+    background: #2ecc71;
+    color: #fff;
+}
