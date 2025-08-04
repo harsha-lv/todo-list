@@ -1,4 +1,9 @@
 import {dom} from "./dom.js";
 import "./styles.css";
 
-dom.getName();
+function startUp(){
+    dom.getName();
+    dom.refreshPage();
+}
+
+startUp();

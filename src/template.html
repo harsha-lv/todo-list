@@ -18,13 +18,26 @@
         </dialog>
     </header>
     <main>
+        <div class="sidebar">
+            <div class="project-section">
+                <div class="project-header">
+                    <h2 class="project-title">Projects</h2>
+                    <button class="add-project-btn">
+                        <img src="images/plus.svg" alt="" class="plus-img">
+                    </button>
+                </div>
+                <div class="project-cards">
+
+                </div>
+            </div>
+        </div>
         <div id="new-todo">
             <button id="new-todo-button">
                 <img src="images/plus.svg" alt="" class="plus-img">
             </button>
         </div>
         <dialog id="todo">
-            <form>
+            <form id="todo-form">
                 <div class="add-label">
                     <label for="todo-title">Enter Title</label>
                     <input type="text" id="todo-title" required/>
@@ -35,13 +48,7 @@
                 </div>
                 <div class="add-label">
                     <label for="due-date">Due date</label>
-                    <input 
-                        type="text"
-                        id="due-date"
-                        name="due-date"
-                        placeholder="DD/MM/YYYY" 
-                        pattern="^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$"
-                        required />
+                    <input type="date" id="due-date" required/>
                 </div>
                 <fieldset>
                     <legend>Priority</legend>
@@ -66,6 +73,16 @@
                 </div>
                 <button id="submit-todo">Create</button>
                 <button id="todo-close">Close</button>
+            </form>
+        </dialog>
+        <dialog id="add-project">
+            <form id="proj-form">
+                <div class="add-label">
+                    <label for="project-name">Enter project name</label>
+                    <input type="text" id="project-name" required/>
+                </div>
+                <button id="submit-proj">Add</button>
+                <button id="proj-dialog-close">Close</button>
             </form>
         </dialog>
         <div class="content">

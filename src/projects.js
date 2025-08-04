@@ -1,6 +1,7 @@
 const Project = (title) => {
     let todoArr = [];
 
+
     const modifyProject = (newTitle) => {
         title = newTitle;
     }
@@ -18,9 +19,8 @@ const Project = (title) => {
     };
 
     const getTodoArr = () => [...todoArr];
-    const getTitle = () => {title};
 
-    return {modifyProject, addTodo, removeTodo, logProject, getTodoArr, getTitle};
+    return {title, modifyProject, addTodo, removeTodo, logProject, getTodoArr};
 };
 
 const projectRepo = (()=>{

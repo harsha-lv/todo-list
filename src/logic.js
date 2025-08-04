@@ -6,13 +6,19 @@ const logic = (() => {
     const defaultProject = Project("Getting started");
     projectRepo.addProject(defaultProject);
 
-    const createTodo = (title, description, dueDate, priority, notes) => {
+    const createTodo = (title, description, dueDate, priority, notes, project) => {
         const tdobj = Todo(title, description, dueDate, priority, notes);
-        defaultProject.addTodo(tdobj);
-        dom.displayTodoCard(tdobj);
+        project.addTodo(tdobj);
+        dom.refreshPage();
     }
 
-    return {createTodo};
+    const addProject = (projectName) => {
+        const projObj = Project(projectName);
+        projectRepo.addProject(projObj);
+        dom.refreshPage();
+    }
+
+    return {createTodo, addProject};
 })();
 
 export {logic}

@@ -1,4 +1,7 @@
 import {logic} from "./logic.js"
+import {Project, projectRepo} from "./projects.js"
+import {formatDistanceToNow} from "date-fns";
+
 const header = document.querySelector("header");
 const nameDialog = document.querySelector("#name-dialog");
 const nameFormSubmit = document.querySelector("#submit-name");
@@ -8,7 +11,18 @@ const newTodoDialog = document.querySelector("#todo");
 const submitTodoButton = document.querySelector("#submit-todo");
 const contentDiv = document.querySelector(".content");
 const closeTodoButton = document.querySelector("#todo-close");
-const todoForm = newTodoDialog.querySelector("form");
+const todoForm = newTodoDialog.querySelector("#todo-form");
+const addProjDialog = document.querySelector("#add-project");
+const projectCards = document.querySelector(".project-cards");
+const addProjBtn = document.querySelector(".add-project-btn");
+const submitProj = document.querySelector("#submit-proj");
+const closeProjDialog = document.querySelector("#proj-dialog-close");
+const projForm = document.querySelector("#proj-form");
+
+
+import blueCircle from "./images/blue_circle.svg";
+import yellowCircle from "./images/yellow_circle.svg";
+import redCircle from "./images/red_circle.svg";
 
 const dom = (() => {
     const getName = () => {
@@ -24,7 +38,30 @@ const dom = (() => {
         });
     };
 
-    const displayTodoCard = (todo) => {
+    const refreshPage = () => {
+        const projectArr = projectRepo.getProjectArr();
+        projectCards.innerHTML="";
+
+        projectArr.forEach((proj) => {
+            const projTitleDiv = document.createElement("div");
+            projTitleDiv.classList.add("proj-div");
+            projTitleDiv.innerHTML = `${proj.title}`;
+            projectCards.appendChild(projTitleDiv);
+
+            projTitleDiv.addEventListener('click', () => {
+                // Remove active class from all project divs
+                document.querySelectorAll('.proj-div').forEach(div => {
+                    div.classList.remove('active');
+                });
+                projTitleDiv.classList.add('active');
+            });
+        });
+
+        const firstProject = document.querySelector('.proj-div');
+        if (firstProject) {
+            firstProject.classList.add('active');
+        }
+
         const todoCard = document.createElement("div");
         todoCard.classList.add("todo-card");
         contentDiv.appendChild(todoCard);
@@ -39,45 +76,87 @@ const dom = (() => {
         todoDesc.classList.add("todo-card-description");
         todoCard.appendChild(todoDesc);
 
-        const todoDate = document.querySelector("div");
-        todoDate.innerHTML=`${todo.dueDate}`;
+        const todoDate = document.createElement("div");
+        todoDate.innerHTML=`Due: ${formatDistanceToNow(todo.dueDate)}`;
         todoDate.classList.add("todo-card-duedate");
         todoCard.appendChild(todoDate);
 
-        const todoPriority = document.createElement("div");
-        todoPriority.innerHTML = `${todo.priority}`;
-        todoPriority.classList.add("todo-card-priority");
-        todoCard.appendChild(todoPriority);
+        const priorityIcon = document.createElement("img");
+        priorityIcon.classList.add("priority-icon");
+        switch(todo.priority){
+            case "high":
+                priorityIcon.src=redCircle
+                break;
+            case "medium":
+                priorityIcon.src=yellowCircle;
+                break;
+            case "low": 
+                priorityIcon.src=blueCircle;
+                break;
+        }
+        todoCard.appendChild(priorityIcon);
+        todoCard.setAttribute('data-priority', todo.priority);
+    };
 
-        // if (notes!==null){
-        //     const todoNotes = document.createElement("div");
-        //     todoNotes.innerHTML = todo.notes ? `${todo.notes}` : "";
-        //     todoNotes.classList.add("todo-card-notes");
-        //     todoCard.appendChild(todoNotes);
-        // }
-    }
 
-    return {getName, displayTodoCard};
+    return {getName, refreshPage};
 })();
 
-newTodoButton.addEventListener("click", (e) => {
+newTodoButton.addEventListener("click", () => {
     newTodoDialog.showModal();
 
-    todoForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const title = document.querySelector("#todo-title").value;
-        const description = document.querySelector("#todo-description").value;
-        const dueDate = document.querySelector("#due-date").value;
-        const priority = document.querySelector('input[name="priority"]:checked').value;
-        const notes = document.querySelector("#todo-notes").value;
-        logic.createTodo(title, description, dueDate, priority, notes || null);
-        newTodoDialog.close();
-    });
-
-    closeTodoButton.addEventListener("click", () => {
-        newTodoDialog.close();
-    })
+    setMinDate();
 });
+
+const getActiveProject = () => {
+    const projectTitle = document.querySelector(".active");
+    const projectArr = projectRepo.getProjectArr();
+    projectArr.forEach((proj) => {
+        if (proj.title === projectTitle.innerHTML){
+            return proj;
+        }
+    })
+}
+
+
+todoForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.querySelector("#todo-title").value;
+    const description = document.querySelector("#todo-description").value;
+    const dueDate = new Date(`${document.querySelector("#due-date").value}`);
+    const priority = document.querySelector('input[name="priority"]:checked').value;
+    const notes = document.querySelector("#todo-notes").value;
+    logic.createTodo(title, description, dueDate, priority, notes || null, getActiveProject());
+    newTodoDialog.close();
+});
+
+closeTodoButton.addEventListener("click", () => {
+    newTodoDialog.close();
+})
+
+addProjBtn.addEventListener("click", () => {
+    addProjDialog.showModal();
+})
+
+projForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const projectName = document.querySelector("#project-name").value;
+    logic.addProject(projectName);
+    addProjDialog.close();
+})
+
+closeProjDialog.addEventListener("click", () => {
+    addProjDialog.close();
+})
+
+function setMinDate(){
+    const year = new Date().getFullYear();
+    const month = String(new Date().getMonth()+1).padStart(2, '0');
+    const day = String(new Date().getDate()).padStart(2, '0');
+    const str = `${year}-${month}-${day}`;
+    
+    document.querySelector("#due-date").setAttribute('min', str);
+}
 
 export {dom}
 
