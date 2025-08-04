@@ -38,7 +38,7 @@ const dom = (() => {
         });
     };
 
-    const refreshPage = () => {
+    const refreshProject = () => {
         const projectArr = projectRepo.getProjectArr();
         projectCards.innerHTML="";
 
@@ -54,6 +54,7 @@ const dom = (() => {
                     div.classList.remove('active');
                 });
                 projTitleDiv.classList.add('active');
+                refreshTodo(getActiveProject());
             });
         });
 
@@ -61,45 +62,50 @@ const dom = (() => {
         if (firstProject) {
             firstProject.classList.add('active');
         }
-
-        const todoCard = document.createElement("div");
-        todoCard.classList.add("todo-card");
-        contentDiv.appendChild(todoCard);
-
-        const todoTitle = document.createElement("div");
-        todoTitle.innerHTML=`${todo.title}`;
-        todoTitle.classList.add("todo-card-title");
-        todoCard.appendChild(todoTitle);
-
-        const todoDesc = document.createElement("div");
-        todoDesc.innerHTML=`${todo.description}`;
-        todoDesc.classList.add("todo-card-description");
-        todoCard.appendChild(todoDesc);
-
-        const todoDate = document.createElement("div");
-        todoDate.innerHTML=`Due: ${formatDistanceToNow(todo.dueDate)}`;
-        todoDate.classList.add("todo-card-duedate");
-        todoCard.appendChild(todoDate);
-
-        const priorityIcon = document.createElement("img");
-        priorityIcon.classList.add("priority-icon");
-        switch(todo.priority){
-            case "high":
-                priorityIcon.src=redCircle
-                break;
-            case "medium":
-                priorityIcon.src=yellowCircle;
-                break;
-            case "low": 
-                priorityIcon.src=blueCircle;
-                break;
-        }
-        todoCard.appendChild(priorityIcon);
-        todoCard.setAttribute('data-priority', todo.priority);
     };
 
+    const refreshTodo = (project) => {
+        contentDiv.innerHTML='';
+        const todoArr = project.getTodoArr();
 
-    return {getName, refreshPage};
+        todoArr.forEach((todo)=> {
+            const todoCard = document.createElement("div");
+            todoCard.classList.add("todo-card");
+            contentDiv.appendChild(todoCard);
+        
+            const todoTitle = document.createElement("div");
+            todoTitle.innerHTML=`${todo.title}`;
+            todoTitle.classList.add("todo-card-title");
+            todoCard.appendChild(todoTitle);
+        
+            const todoDesc = document.createElement("div");
+            todoDesc.innerHTML=`${todo.description}`;
+            todoDesc.classList.add("todo-card-description");
+            todoCard.appendChild(todoDesc);
+        
+            const todoDate = document.createElement("div");
+            todoDate.innerHTML=`Due: ${formatDistanceToNow(todo.dueDate)}`;
+            todoDate.classList.add("todo-card-duedate");
+            todoCard.appendChild(todoDate);
+        
+            const priorityIcon = document.createElement("img");
+            priorityIcon.classList.add("priority-icon");
+            switch(todo.priority){
+                case "high":
+                    priorityIcon.src=redCircle
+                    break;
+                case "medium":
+                    priorityIcon.src=yellowCircle;
+                    break;
+                case "low": 
+                    priorityIcon.src=blueCircle;
+                    break;
+            }
+            todoCard.appendChild(priorityIcon);
+            todoCard.setAttribute('data-priority', todo.priority);
+        })
+    }
+    return {getName, refreshProject, refreshTodo};
 })();
 
 newTodoButton.addEventListener("click", () => {
@@ -111,11 +117,7 @@ newTodoButton.addEventListener("click", () => {
 const getActiveProject = () => {
     const projectTitle = document.querySelector(".active");
     const projectArr = projectRepo.getProjectArr();
-    projectArr.forEach((proj) => {
-        if (proj.title === projectTitle.innerHTML){
-            return proj;
-        }
-    })
+    return projectArr.find(proj => proj.title===projectTitle.innerHTML);
 }
 
 

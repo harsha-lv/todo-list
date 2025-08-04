@@ -9,13 +9,13 @@ const logic = (() => {
     const createTodo = (title, description, dueDate, priority, notes, project) => {
         const tdobj = Todo(title, description, dueDate, priority, notes);
         project.addTodo(tdobj);
-        dom.refreshPage();
+        dom.refreshTodo(project);
     }
 
     const addProject = (projectName) => {
         const projObj = Project(projectName);
         projectRepo.addProject(projObj);
-        dom.refreshPage();
+        dom.refreshProject();
     }
 
     return {createTodo, addProject};

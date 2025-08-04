@@ -3,7 +3,7 @@ import "./styles.css";
 
 function startUp(){
     dom.getName();
-    dom.refreshPage();
+    dom.refreshProject();
 }
 
 startUp();
