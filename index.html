@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+<script defer src="main.js"></script></head>
+<body>
+    <header>
+        <dialog id="name-dialog">
+            <form>
+                <div class="add-label">
+                    <label for="full-name">Enter your name</label>
+                    <input type="text" name="full-name" id="full-name" required/>
+                </div>
+                <button type="submit" id="submit-name">Submit</button>
+            </form>
+        </dialog>
+    </header>
+    <main>
+        <div class="sidebar">
+            <div class="project-section">
+                <div class="project-header">
+                    <h2 class="project-title">Projects</h2>
+                    <button class="add-project-btn">
+                        <img src="6db58bc49073c0539acc.svg" alt="" class="plus-img">
+                    </button>
+                </div>
+                <div class="project-cards"></div>
+            </div>
+        </div>
+        <div id="new-todo">
+            <button id="new-todo-button">
+                <img src="6db58bc49073c0539acc.svg" alt="" class="plus-img">
+            </button>
+        </div>
+        <dialog id="todo">
+            <form id="todo-form">
+                <div class="add-label">
+                    <label for="todo-title">Enter Title</label>
+                    <input type="text" id="todo-title" required/>
+                </div>
+                <div class="add-label">
+                    <label for="todo-description">Enter Description</label>
+                    <textarea name="desc" id="todo-description" required></textarea>
+                </div>
+                <div class="add-label">
+                    <label for="due-date">Due date</label>
+                    <input type="date" id="due-date" required/>
+                </div>
+                <fieldset>
+                    <legend>Priority</legend>
+                    <ul>
+                        <li>
+                            <label for="priority-high">High</label>
+                            <input type="radio" id="priority-high" name="priority" value="high"/>
+                        </li>
+                        <li>
+                            <label for="priority-medium">Medium</label>
+                            <input type="radio" id="priority-medium" name="priority" value="medium" checked/>
+                        </li>
+                        <li>
+                            <label for="priority-low">Low</label>
+                            <input type="radio" id="priority-low" name="priority" value="low"/>
+                        </li>
+                    </ul>
+                </fieldset>
+                <div class="add-label">
+                    <label for="todo-notes">Enter notes</label>
+                    <textarea name="notes" id="todo-notes"></textarea>
+                </div>
+                <button id="submit-todo">Create</button>
+                <button id="todo-close">Close</button>
+            </form>
+        </dialog>
+        <dialog id="add-project">
+            <form id="proj-form">
+                <div class="add-label">
+                    <label for="project-name">Enter project name</label>
+                    <input type="text" id="project-name" required/>
+                </div>
+                <button id="submit-proj">Add</button>
+                <button id="proj-dialog-close">Close</button>
+            </form>
+        </dialog>
+        <dialog id="edit-todo">
+            <form id="edit-todo-form">
+                <div class="add-label">
+                    <label for="todo-title">Enter Title</label>
+                    <input type="text" id="todo-title" required/>
+                </div>
+                <div class="add-label">
+                    <label for="todo-description">Enter Description</label>
+                    <textarea name="desc" id="todo-description" required></textarea>
+                </div>
+                <div class="add-label">
+                    <label for="due-date">Due date</label>
+                    <input type="date" id="due-date" required/>
+                </div>
+                <fieldset>
+                    <legend>Priority</legend>
+                    <ul>
+                        <li>
+                            <label for="priority-high">High</label>
+                            <input type="radio" id="priority-high" name="priority" value="high"/>
+                        </li>
+                        <li>
+                            <label for="priority-medium">Medium</label>
+                            <input type="radio" id="priority-medium" name="priority" value="medium" checked/>
+                        </li>
+                        <li>
+                            <label for="priority-low">Low</label>
+                            <input type="radio" id="priority-low" name="priority" value="low"/>
+                        </li>
+                    </ul>
+                </fieldset>
+                <div class="add-label">
+                    <label for="todo-notes">Enter notes</label>
+                    <textarea name="notes" id="todo-notes"></textarea>
+                </div>
+                <button id="submit-todo">Create</button>
+                <button id="todo-close">Close</button>
+            </form>
+        </dialog>
+        <div class="content"></div>
+    </main>
+</body>
+</html>
