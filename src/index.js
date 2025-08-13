@@ -1,7 +1,7 @@
-import {dom} from "./dom.js";
+import { dom } from "./dom.js";
 import "./styles.css";
 
-function startUp(){
+function startUp() {
     dom.getName();
     dom.refreshProject();
 }

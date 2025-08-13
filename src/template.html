@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Todo List App</title>
 </head>
 <body>
     <header>
@@ -26,9 +26,7 @@
                         <img src="images/plus.svg" alt="" class="plus-img">
                     </button>
                 </div>
-                <div class="project-cards">
-
-                </div>
+                <div class="project-cards"></div>
             </div>
         </div>
         <div id="new-todo">
@@ -85,9 +83,46 @@
                 <button id="proj-dialog-close">Close</button>
             </form>
         </dialog>
-        <div class="content">
-
-        </div>
+        <dialog id="edit-todo">
+            <form id="edit-todo-form">
+                <div class="add-label">
+                    <label for="todo-title">Enter Title</label>
+                    <input type="text" id="todo-title" required/>
+                </div>
+                <div class="add-label">
+                    <label for="todo-description">Enter Description</label>
+                    <textarea name="desc" id="todo-description" required></textarea>
+                </div>
+                <div class="add-label">
+                    <label for="due-date">Due date</label>
+                    <input type="date" id="due-date" required/>
+                </div>
+                <fieldset>
+                    <legend>Priority</legend>
+                    <ul>
+                        <li>
+                            <label for="priority-high">High</label>
+                            <input type="radio" id="priority-high" name="priority" value="high"/>
+                        </li>
+                        <li>
+                            <label for="priority-medium">Medium</label>
+                            <input type="radio" id="priority-medium" name="priority" value="medium" checked/>
+                        </li>
+                        <li>
+                            <label for="priority-low">Low</label>
+                            <input type="radio" id="priority-low" name="priority" value="low"/>
+                        </li>
+                    </ul>
+                </fieldset>
+                <div class="add-label">
+                    <label for="todo-notes">Enter notes</label>
+                    <textarea name="notes" id="todo-notes"></textarea>
+                </div>
+                <button id="submit-todo">Create</button>
+                <button id="todo-close">Close</button>
+            </form>
+        </dialog>
+        <div class="content"></div>
     </main>
 </body>
 </html>

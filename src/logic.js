@@ -1,6 +1,6 @@
-import {Todo, modifyTodo} from "./todo_objects.js";
-import {Project, projectRepo} from "./projects.js";
-import {dom} from "./dom.js";
+import { Todo } from "./todo_objects.js";
+import { Project, projectRepo } from "./projects.js";
+import { dom } from "./dom.js";
 
 const logic = (() => {
     const defaultProject = Project("Getting started");
@@ -10,15 +10,15 @@ const logic = (() => {
         const tdobj = Todo(title, description, dueDate, priority, notes);
         project.addTodo(tdobj);
         dom.refreshTodo(project);
-    }
+    };
 
     const addProject = (projectName) => {
         const projObj = Project(projectName);
         projectRepo.addProject(projObj);
         dom.refreshProject();
-    }
+    };
 
-    return {createTodo, addProject};
+    return { createTodo, addProject };
 })();
 
-export {logic}
+export { logic };
